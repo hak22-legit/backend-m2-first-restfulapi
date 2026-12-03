@@ -3,9 +3,11 @@ package kh.edu.istad.restfulapi.controller;
 
 
 import kh.edu.istad.restfulapi.dto.CreateUserRequest;
+import kh.edu.istad.restfulapi.dto.UserResponse;
 import kh.edu.istad.restfulapi.model.User;
 import kh.edu.istad.restfulapi.service.UserService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Collections;
@@ -30,9 +32,10 @@ public class UserController {
         return userService.getById(id);
     }
 
+    @ResponseStatus(HttpStatus.CREATED)
     @PostMapping
-    public User create(@RequestBody CreateUserRequest createUserRequest) {
-        return userService.createUser(createUserRequest);
+    public UserResponse create(@io.swagger.v3.oas.annotations.parameters.RequestBody CreateUserRequest createUserRequest) {
+        return userService.create(createUserRequest);
     }
 
     @DeleteMapping
@@ -41,5 +44,7 @@ public class UserController {
     ) {
         userService.deleteById(id);
     }
+
+
 
 }
