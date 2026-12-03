@@ -2,16 +2,15 @@ package kh.edu.istad.restfulapi.controller;
 
 
 
+import jakarta.persistence.PostUpdate;
 import kh.edu.istad.restfulapi.dto.CreateUserRequest;
 import kh.edu.istad.restfulapi.dto.UserResponse;
-import kh.edu.istad.restfulapi.model.User;
-import kh.edu.istad.restfulapi.repository.UserRepository;
+import kh.edu.istad.restfulapi.dto.UserUpdateRequest;
 import kh.edu.istad.restfulapi.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 
@@ -43,7 +42,7 @@ public class UserController {
     }
 
     @PostMapping
-    public UserResponse create(@RequestBody CreateUserRequest createUserRequest) {
+    public UserResponse createUser(@RequestBody CreateUserRequest createUserRequest) {
         return userService.createUser(createUserRequest);
     }
 
@@ -52,6 +51,15 @@ public class UserController {
             @RequestParam UUID id
     ) {
         userService.deleteById(id);
+    }
+
+    @PutMapping("/{id}")
+    public UserResponse updateById(
+            @PathVariable UUID id,
+            @RequestBody UserUpdateRequest request
+            )
+    {
+        return userService.updateById(id, request);
     }
 
 }

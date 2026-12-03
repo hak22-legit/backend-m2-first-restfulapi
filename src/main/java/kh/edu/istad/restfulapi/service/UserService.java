@@ -2,8 +2,7 @@ package kh.edu.istad.restfulapi.service;
 
 import kh.edu.istad.restfulapi.dto.CreateUserRequest;
 import kh.edu.istad.restfulapi.dto.UserResponse;
-import kh.edu.istad.restfulapi.model.User;
-import kh.edu.istad.restfulapi.repository.UserRepository;
+import kh.edu.istad.restfulapi.dto.UserUpdateRequest;
 import org.springframework.data.domain.Page;
 
 import java.util.List;
@@ -13,7 +12,9 @@ public interface UserService {
 
     // your logic code
 
-    List<UserResponse> getAll();
+    public Page<UserResponse> getAllWithPaging(int pageNumber, int pageSize);
+
+    public List<UserResponse> getAll();
 
     UserResponse getById(UUID id);
 
@@ -21,10 +22,7 @@ public interface UserService {
 
     void deleteById(UUID id);
 
-
-    // PageNumber is the page number to retrieve
-    // PageSize is the number of
-    Page<UserResponse> getAllWithPaging(int pageNumber, int pageSize);
+    UserResponse updateById(UUID id, UserUpdateRequest request);
 
 
 
